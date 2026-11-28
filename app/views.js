@@ -3,7 +3,7 @@
 // price, discount, verdict badge with its evidence line, check time, source
 // and the store link — so a card is useful on its own, at any size.
 import { money, wibTime } from './format.js';
-import { discountPct, savedAmount, verdictOf } from './verdicts.js';
+import { dealScore, discountPct, savedAmount, verdictOf } from './verdicts.js';
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -16,8 +16,8 @@ export function dealCard(d) {
     <div class="card-top"><span class="cat">${esc(d.category)}</span><span class="store">${esc(d.store)}</span></div>
     <h3><a href="#/deal/${d.id}">${esc(d.title)}</a></h3>
     <div class="prices"><span class="now">${money(d.price)}</span><span class="was">${money(d.was)}</span><span class="pct">−${pct}%</span></div>
-    <div class="save">You save ${money(savedAmount(d))}</div>
-    <div class="verdict"><span class="badge">${v.label}</span><span class="v-blurb">${v.blurb}</span></div>
+    <div class="verdict"><span class="badge">${v.label}</span><span class="score" title="Deal score: verdict tier plus discount depth, computed on this page"><b>${dealScore(d)}</b><i>deal score</i></span></div>
+    <div class="save">You save ${money(savedAmount(d))} · ${v.blurb}</div>
     <p class="evidence">${esc(d.evidence)}</p>
     <div class="meta">Checked ${wibTime(d.checked)} · ${esc(d.source)}</div>
     <a class="shop" href="${esc(d.url)}" target="_blank" rel="noopener">View at ${esc(d.store)} ↗</a>
@@ -37,7 +37,7 @@ export function dealDetail(d) {
     <h2>${esc(d.title)}</h2>
     <div class="prices big"><span class="now">${money(d.price)}</span><span class="was">${money(d.was)}</span><span class="pct">−${pct}%</span></div>
     <div class="save">You save ${money(savedAmount(d))} off the usual price.</div>
-    <div class="verdict big"><span class="badge">${v.label}</span><span class="v-blurb">${v.blurb}</span></div>
+    <div class="verdict big"><span class="badge">${v.label}</span><span class="score"><b>${dealScore(d)}</b><i>deal score</i></span><span class="v-blurb">${v.blurb}</span></div>
     <h3>Why this verdict</h3>
     <p class="evidence big">${esc(d.evidence)}</p>
     <h3>Checked, not guessed</h3>
@@ -46,6 +46,7 @@ export function dealDetail(d) {
       <li><b>Read from:</b> ${esc(d.source)}</li>
       <li><b>Store:</b> ${esc(d.store)} — the link below opens this product at the store</li>
       <li><b>Discount maths:</b> ${money(d.was)} − ${money(d.price)} = ${money(savedAmount(d))}, which is ${pct}% off</li>
+      <li><b>Deal score:</b> ${dealScore(d)} of 100 — the ${v.label} tier sets the base and the ${pct}% discount depth adds the rest; the same formula scores every card on the board</li>
     </ul>
     <a class="shop big" href="${esc(d.url)}" target="_blank" rel="noopener">View at ${esc(d.store)} ↗</a>
     <p class="note">Prices move during Black Friday — confirm the price at checkout before you pay.</p>

@@ -8,7 +8,7 @@
 //   #/deal/<id>   one deal, with its verdict evidence and check record
 import { deals, compares, CHECKED_DAY } from './data.js';
 import { dealRows, dealDetail, compareView, missing } from './views.js';
-import { discountPct, savedAmount, verdictCounts, verdictOf } from './verdicts.js';
+import { dealScore, discountPct, savedAmount, verdictCounts, VERDICTS } from './verdicts.js';
 
 const app = document.getElementById('app');
 
@@ -16,14 +16,14 @@ const CATEGORIES = [...new Set(deals.map((d) => d.category))].sort();
 const STORES = [...new Set(deals.map((d) => d.store))].sort();
 const counts = verdictCounts(deals);
 
-const state = { q: '', category: 'all', store: 'all', minPct: 0, sort: 'verdict' };
+const state = { q: '', category: 'all', store: 'all', verdict: 'all', minPct: 0, sort: 'score' };
 
 function sortList(list) {
   const arr = [...list];
   if (state.sort === 'discount') return arr.sort((a, b) => discountPct(b) - discountPct(a) || savedAmount(b) - savedAmount(a));
   if (state.sort === 'price') return arr.sort((a, b) => a.price - b.price);
   if (state.sort === 'saving') return arr.sort((a, b) => savedAmount(b) - savedAmount(a));
-  return arr.sort((a, b) => verdictOf(b).score - verdictOf(a).score || discountPct(b) - discountPct(a));
+  return arr.sort((a, b) => dealScore(b) - dealScore(a) || discountPct(b) - discountPct(a));
 }
 
 function filtered() {
@@ -32,9 +32,35 @@ function filtered() {
     if (q && !(d.title + ' ' + d.store + ' ' + d.category).toLowerCase().includes(q)) return false;
     if (state.category !== 'all' && d.category !== state.category) return false;
     if (state.store !== 'all' && d.store !== state.store) return false;
+    if (state.verdict !== 'all' && d.verdict !== state.verdict) return false;
     if (discountPct(d) < state.minPct) return false;
     return true;
   }));
+}
+
+// The active-filter strip: every filter that is not at its default becomes
+// a chip a shopper can read at a glance and clear with one click, next to a
+// result count set in large type. This strip is what proves, on screen,
+// that the search and filters above are really doing something.
+const SORT_LABELS = { score: 'best deal score', discount: 'biggest discount', price: 'lowest price', saving: 'biggest saving ($)' };
+
+function activeChips() {
+  const chips = [];
+  if (state.q.trim()) chips.push({ key: 'q', label: `Search: “${state.q.trim()}”` });
+  if (state.category !== 'all') chips.push({ key: 'category', label: `Category: ${state.category}` });
+  if (state.store !== 'all') chips.push({ key: 'store', label: `Store: ${state.store}` });
+  if (state.verdict !== 'all') chips.push({ key: 'verdict', label: `Verdict: ${VERDICTS[state.verdict].label}` });
+  if (state.minPct > 0) chips.push({ key: 'minPct', label: `${state.minPct}% off or more` });
+  if (state.sort !== 'score') chips.push({ key: 'sort', label: `Sorted: ${SORT_LABELS[state.sort]}` });
+  return chips;
+}
+
+function statusHtml(list) {
+  const chips = activeChips();
+  const chipRow = chips.length
+    ? `<div class="chips"><span class="chips-label">Filters on:</span>${chips.map((c) => `<span class="chip">${c.label}<button type="button" data-clear="${c.key}" aria-label="Clear filter ${c.label}">×</button></span>`).join('')}</div>`
+    : '';
+  return `${chipRow}<p class="count" id="count"><b>${list.length}</b> of ${deals.length} deals match · all prices checked ${CHECKED_DAY}</p>`;
 }
 
 function options(values, current, allLabel) {
@@ -58,6 +84,10 @@ function board() {
     <input id="q" type="search" placeholder="Search a product, store or category…" value="${state.q.replace(/"/g, '&quot;')}" aria-label="Search deals">
     <select id="f-cat" aria-label="Filter by category">${options(CATEGORIES, state.category, 'All categories')}</select>
     <select id="f-store" aria-label="Filter by store">${options(STORES, state.store, 'All stores')}</select>
+    <select id="f-verdict" aria-label="Filter by verdict">
+      <option value="all"${state.verdict === 'all' ? ' selected' : ''}>All verdicts</option>
+      ${Object.entries(VERDICTS).map(([key, v]) => `<option value="${key}"${state.verdict === key ? ' selected' : ''}>${v.label} only</option>`).join('')}
+    </select>
     <select id="f-min" aria-label="Minimum discount">
       <option value="0"${state.minPct === 0 ? ' selected' : ''}>Any discount</option>
       <option value="25"${state.minPct === 25 ? ' selected' : ''}>25% off or more</option>
@@ -65,13 +95,13 @@ function board() {
       <option value="50"${state.minPct === 50 ? ' selected' : ''}>50% off or more</option>
     </select>
     <select id="f-sort" aria-label="Sort deals">
-      <option value="verdict"${state.sort === 'verdict' ? ' selected' : ''}>Sort: best verdict first</option>
+      <option value="score"${state.sort === 'score' ? ' selected' : ''}>Sort: best deal score</option>
       <option value="discount"${state.sort === 'discount' ? ' selected' : ''}>Sort: biggest discount</option>
       <option value="price"${state.sort === 'price' ? ' selected' : ''}>Sort: lowest price</option>
       <option value="saving"${state.sort === 'saving' ? ' selected' : ''}>Sort: biggest saving ($)</option>
     </select>
   </section>
-  <p class="count" id="count">Showing <b>${list.length}</b> of ${deals.length} deals · all prices checked ${CHECKED_DAY}</p>
+  <div id="status">${statusHtml(list)}</div>
   <div class="grid" id="grid">${dealRows(list)}</div>`;
 }
 
@@ -87,24 +117,40 @@ function render() {
     document.title = `${found ? found.title : 'Not found'} | Black Friday Verdict`;
     app.innerHTML = found ? dealDetail(found) : missing();
   } else {
-    document.title = 'Black Friday Verdict — 30 real deals, checked live';
+    document.title = 'Black Friday Verdict — 30 real deals, checked live and scored';
     app.innerHTML = board();
     const grid = app.querySelector('#grid');
-    const count = app.querySelector('#count');
+    const status = app.querySelector('#status');
     const refresh = () => {
       const list = filtered();
       grid.innerHTML = dealRows(list);
-      count.innerHTML = `Showing <b>${list.length}</b> of ${deals.length} deals · all prices checked ${CHECKED_DAY}`;
+      status.innerHTML = statusHtml(list);
     };
     app.querySelector('#q').addEventListener('input', (e) => { state.q = e.target.value; refresh(); });
     app.querySelector('#f-cat').addEventListener('change', (e) => { state.category = e.target.value; refresh(); });
     app.querySelector('#f-store').addEventListener('change', (e) => { state.store = e.target.value; refresh(); });
+    app.querySelector('#f-verdict').addEventListener('change', (e) => { state.verdict = e.target.value; refresh(); });
     app.querySelector('#f-min').addEventListener('change', (e) => { state.minPct = Number(e.target.value); refresh(); });
     app.querySelector('#f-sort').addEventListener('change', (e) => { state.sort = e.target.value; refresh(); });
   }
   window.scrollTo(0, 0);
   window.__shotReady = true;
 }
+
+// Clearing a chip resets that one filter to its default and re-renders the
+// board, so the controls above and the chips below never disagree.
+app.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-clear]');
+  if (!btn) return;
+  const key = btn.getAttribute('data-clear');
+  if (key === 'q') state.q = '';
+  if (key === 'category') state.category = 'all';
+  if (key === 'store') state.store = 'all';
+  if (key === 'verdict') state.verdict = 'all';
+  if (key === 'minPct') state.minPct = 0;
+  if (key === 'sort') state.sort = 'score';
+  render();
+});
 
 window.addEventListener('hashchange', render);
 render();

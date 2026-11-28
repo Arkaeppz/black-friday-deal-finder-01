@@ -21,6 +21,20 @@ export function discountPct(deal) {
   return Math.round(((deal.was - deal.price) / deal.was) * 100);
 }
 
+// A deal score out of 100, computed — never assigned by hand — from the two
+// facts a shopper cares about: how honest the verdict is, and how deep the
+// cut runs. The verdict tier sets the base (a true low starts at 70, an
+// inflated listing at 5); the discount depth adds up to 28 more, so a deep
+// strong deal can approach a shallow true low but never pass a deep one.
+// The score is a ranking aid printed on every card; the evidence line still
+// carries the reasoning behind it.
+const SCORE_BASE = { 'true-low': 70, strong: 50, routine: 25, inflated: 5 };
+
+export function dealScore(deal) {
+  const base = SCORE_BASE[deal.verdict] ?? SCORE_BASE.routine;
+  return Math.min(98, base + Math.round(discountPct(deal) * 0.4));
+}
+
 export function savedAmount(deal) {
   return deal.was - deal.price;
 }

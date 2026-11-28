@@ -1,6 +1,9 @@
-/* Black Friday Verdict — a sale-flyer broadsheet: cream paper, black ink,
-   one red for the sale, one green for a true low. Typographic cards only —
-   no product photos, so the first load stays tiny and nothing fakes a photo. */
+/* Black Friday Verdict — a sale flyer, not a catalogue: a black masthead
+   band with the title in cream and red, a cream page, and cards ruled by
+   their verdict colour — green for a true low, teal for strong, amber for
+   routine, red for inflated — so the grading reads from across the room.
+   Typographic cards only: no product photos, so the first load stays tiny
+   and nothing fakes a photograph. */
 * { box-sizing: border-box; }
 :root {
   --paper: #f6f1e5;
@@ -16,86 +19,127 @@
 html { background: var(--paper); }
 body {
   margin: 0 auto;
-  max-width: 1180px;
-  padding: 0 18px 40px;
+  max-width: 1220px;
+  padding: 0 14px 36px;
   background: var(--paper);
   color: var(--ink);
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 16px;
-  line-height: 1.45;
+  line-height: 1.42;
 }
 a { color: var(--ink); }
 
-/* Masthead */
-.masthead { border-bottom: 4px double var(--line); padding: 14px 0 12px; }
+/* Masthead — one black band: kicker, title and the promise on a single
+   compact block, so the deals start high on the page. */
+.masthead {
+  background: var(--ink); color: var(--paper);
+  margin: 10px 0 0; padding: 12px 18px 13px;
+  border-bottom: 6px solid var(--red);
+}
 .mast-top {
   display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  font-family: Arial, Helvetica, sans-serif; font-size: 12px; letter-spacing: .12em;
-  text-transform: uppercase; font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; letter-spacing: .12em;
+  text-transform: uppercase; font-weight: bold; color: #d8d0bd;
 }
-.mast-top nav a { margin-left: 18px; text-decoration: none; border-bottom: 2px solid var(--red); }
-.mast-top nav a:hover { color: var(--red); }
+.mast-top nav a { margin-left: 18px; text-decoration: none; color: var(--paper); border-bottom: 2px solid var(--red); }
+.mast-top nav a:hover { color: #ffb3b3; }
 .masthead h1 {
-  margin: 10px 0 4px; font-size: 56px; line-height: .95; letter-spacing: -.01em;
+  margin: 6px 0 3px; font-size: 42px; line-height: .95; letter-spacing: -.01em;
   font-family: Arial, Helvetica, sans-serif; font-weight: 900; text-transform: uppercase;
 }
-.masthead h1 em { font-style: normal; color: var(--red); }
-.tagline { margin: 0; font-size: 17px; font-style: italic; color: var(--muted); max-width: 900px; }
+.masthead h1 em { font-style: normal; color: #ff4d4d; }
+.tagline { margin: 0; font-size: 15.5px; font-style: italic; color: #d8d0bd; max-width: 980px; }
+.tagline b { color: #fff; font-style: normal; }
 
 /* Stats strip */
 .stats {
   display: grid; grid-template-columns: repeat(7, 1fr); gap: 0;
-  margin: 16px 0; border: 2px solid var(--line); background: var(--ink); color: var(--paper);
+  margin: 12px 0 10px; border: 2px solid var(--line); background: var(--card); color: var(--ink);
 }
-.stats div { padding: 10px 6px; text-align: center; border-right: 1px solid #44403a; }
+.stats div { padding: 7px 6px; text-align: center; border-right: 1px solid #d8d0bd; }
 .stats div:last-child { border-right: 0; }
-.stats b { display: block; font-family: Arial, Helvetica, sans-serif; font-size: 26px; line-height: 1; }
-.stats span { font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.stats b { display: block; font-family: Arial, Helvetica, sans-serif; font-size: 23px; line-height: 1; }
+.stats span { font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
 /* Controls */
 .controls {
-  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr; gap: 8px; margin: 0 0 8px;
+  display: grid; grid-template-columns: 1.9fr 1fr 1fr 1fr 1fr 1.15fr; gap: 7px; margin: 0 0 8px;
 }
 .controls input, .controls select {
-  font-family: Arial, Helvetica, sans-serif; font-size: 14px; padding: 10px 10px;
+  font-family: Arial, Helvetica, sans-serif; font-size: 13.5px; padding: 9px 9px;
   border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 0;
+  min-width: 0;
 }
 .controls input:focus, .controls select:focus { outline: 3px solid var(--red); outline-offset: 0; }
-.count { margin: 0 0 14px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--muted); }
 
-/* Deal grid */
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.card {
-  background: var(--card); border: 2px solid var(--line); padding: 12px 14px;
-  display: flex; flex-direction: column; gap: 7px;
+/* Active-filter chips + result count: the on-screen proof that the
+   controls are working, set large enough to read at a glance. */
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 2px 0 6px; }
+.chips-label { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--ink); color: var(--paper);
+  font-family: Arial, Helvetica, sans-serif; font-size: 13.5px; font-weight: bold;
+  padding: 5px 6px 5px 11px;
 }
-.card-top { display: flex; justify-content: space-between; font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.chip button {
+  border: 0; background: var(--red); color: #fff; cursor: pointer;
+  font-size: 14px; font-weight: 900; line-height: 1; padding: 3px 7px;
+}
+.chip button:hover { background: #a31515; }
+.count { margin: 0 0 12px; font-family: Arial, Helvetica, sans-serif; font-size: 16px; color: var(--ink); }
+.count b { font-size: 27px; font-weight: 900; color: var(--red); vertical-align: -3px; }
+
+/* Deal grid — four across on desktop, cards ruled by verdict colour. */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.card {
+  background: var(--card); border: 2px solid var(--line); padding: 10px 12px 11px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.card.v-true-low { border-top: 7px solid var(--green); }
+.card.v-strong { border-top: 7px solid var(--teal); }
+.card.v-routine { border-top: 7px solid var(--amber); }
+.card.v-inflated { border-top: 7px solid var(--red); }
+.card-top { display: flex; justify-content: space-between; font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; }
 .card-top .store { font-weight: bold; color: var(--red); }
-.card h3 { margin: 0; font-size: 19px; line-height: 1.2; }
+.card h3 { margin: 0; font-size: 16.5px; line-height: 1.18; }
 .card h3 a { text-decoration: none; }
 .card h3 a:hover { text-decoration: underline; }
-.prices { display: flex; align-items: baseline; gap: 10px; font-family: Arial, Helvetica, sans-serif; }
-.prices .now { font-size: 30px; font-weight: 900; }
-.prices .was { font-size: 16px; color: var(--muted); text-decoration: line-through; }
-.prices .pct { font-size: 18px; font-weight: 900; color: var(--red); }
+.prices { display: flex; align-items: baseline; gap: 8px; font-family: Arial, Helvetica, sans-serif; flex-wrap: wrap; }
+.prices .now { font-size: 27px; font-weight: 900; }
+.prices .was { font-size: 15px; color: var(--muted); text-decoration: line-through; }
+.prices .pct { font-size: 17px; font-weight: 900; color: var(--red); }
 .prices.big .now { font-size: 44px; }
 .prices.big .was { font-size: 22px; }
 .prices.big .pct { font-size: 26px; }
-.save { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; }
-.verdict { display: flex; align-items: center; gap: 8px; font-family: Arial, Helvetica, sans-serif; }
-.badge { font-size: 12px; font-weight: 900; letter-spacing: .08em; padding: 3px 8px; color: #fff; background: var(--teal); }
+.save { font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; font-weight: bold; }
+.verdict { display: flex; align-items: stretch; gap: 9px; font-family: Arial, Helvetica, sans-serif; }
+.badge {
+  display: inline-flex; align-items: center;
+  font-size: 14.5px; font-weight: 900; letter-spacing: .07em; padding: 5px 10px; color: #fff; background: var(--teal);
+}
 .v-true-low .badge { background: var(--green); }
 .v-strong .badge { background: var(--teal); }
 .v-routine .badge { background: var(--amber); }
 .v-inflated .badge { background: var(--red); }
-.v-blurb { font-size: 12px; color: var(--muted); font-style: italic; }
-.evidence { margin: 0; font-size: 14.5px; }
+.score {
+  margin-left: auto; display: inline-flex; align-items: baseline; gap: 5px;
+  border: 2px solid var(--line); padding: 2px 8px 3px; background: var(--paper);
+}
+.score b { font-size: 21px; font-weight: 900; line-height: 1; }
+.score i { font-style: normal; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.v-true-low .score b { color: var(--green); }
+.v-strong .score b { color: var(--teal); }
+.v-routine .score b { color: var(--amber); }
+.v-inflated .score b { color: var(--red); }
+.v-blurb { font-size: 12.5px; color: var(--muted); font-style: italic; align-self: center; }
+.evidence { margin: 0; font-size: 13.5px; }
 .evidence.big { font-size: 17px; }
-.meta { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: var(--muted); border-top: 1px solid #d8d0bd; padding-top: 7px; }
+.meta { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; color: var(--muted); border-top: 1px solid #d8d0bd; padding-top: 6px; }
 .shop {
   margin-top: auto; display: inline-block; align-self: flex-start;
-  font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold;
-  background: var(--ink); color: var(--paper); text-decoration: none; padding: 8px 14px;
+  font-family: Arial, Helvetica, sans-serif; font-size: 13.5px; font-weight: bold;
+  background: var(--ink); color: var(--paper); text-decoration: none; padding: 7px 12px;
 }
 .shop:hover { background: var(--red); }
 .shop.big { font-size: 16px; padding: 12px 20px; margin-top: 14px; }
@@ -111,29 +155,34 @@ a { color: var(--ink); }
 .note { font-size: 13px; color: var(--muted); font-style: italic; }
 
 /* Compare page */
-.compare-page { margin-top: 18px; }
-.compare-page h2 { font-size: 28px; margin: 0 0 6px; }
-.lede { font-size: 16px; font-style: italic; color: var(--muted); max-width: 860px; }
-.compare-block { background: var(--card); border: 2px solid var(--line); padding: 14px 18px; margin: 16px 0; }
+.compare-page { margin-top: 16px; }
+.compare-page h2 { font-size: 27px; margin: 0 0 6px; }
+.lede { font-size: 15.5px; font-style: italic; color: var(--muted); max-width: 860px; }
+.compare-block { background: var(--card); border: 2px solid var(--line); padding: 13px 17px; margin: 14px 0; }
 .compare-block h3 { margin: 0 0 4px; font-size: 20px; }
 .compare-note { margin: 0 0 10px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; }
 .compare-table { width: 100%; border-collapse: collapse; font-family: Arial, Helvetica, sans-serif; font-size: 15px; }
 .compare-table th, .compare-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #d8d0bd; }
-.compare-table th { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.compare-table th { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--paper); background: var(--ink); }
 .compare-table tr.best td { background: #e4f3e8; font-weight: bold; }
 .best-tag { background: var(--green); color: #fff; font-size: 11px; padding: 2px 6px; letter-spacing: .06em; }
 .c-src { font-size: 12px; color: var(--muted); }
 
-footer { border-top: 4px double var(--line); margin-top: 26px; padding-top: 12px; }
+footer { border-top: 4px double var(--line); margin-top: 24px; padding-top: 12px; }
 footer p { font-size: 14px; color: var(--muted); max-width: 980px; }
 footer p b { color: var(--ink); }
 
-/* Phone layout */
+/* Narrower screens */
+@media (max-width: 1020px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .controls { grid-template-columns: 1fr 1fr 1fr; }
+  .controls input { grid-column: 1 / -1; }
+}
 @media (max-width: 860px) {
-  .masthead h1 { font-size: 36px; }
+  .masthead h1 { font-size: 31px; }
   .stats { grid-template-columns: repeat(4, 1fr); }
   .stats div:nth-child(4) { border-right: 0; }
-  .stats div:nth-child(n+5) { border-top: 1px solid #44403a; }
+  .stats div:nth-child(n+5) { border-top: 1px solid #d8d0bd; }
   .controls { grid-template-columns: 1fr 1fr; }
   .controls input { grid-column: 1 / -1; }
   .grid { grid-template-columns: 1fr; }
