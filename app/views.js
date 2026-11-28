@@ -42,7 +42,7 @@ export function dealDetail(d) {
     <p class="evidence big">${esc(d.evidence)}</p>
     <h3>Checked, not guessed</h3>
     <ul class="facts">
-      <li><b>Price checked:</b> ${wibTime(d.checked)} (Fri 27 Nov 2026)</li>
+      <li><b>Price checked:</b> ${wibTime(d.checked)}</li>
       <li><b>Read from:</b> ${esc(d.source)}</li>
       <li><b>Store:</b> ${esc(d.store)} — the link below opens this product at the store</li>
       <li><b>Discount maths:</b> ${money(d.was)} − ${money(d.price)} = ${money(savedAmount(d))}, which is ${pct}% off</li>
@@ -79,7 +79,7 @@ export function compareView(compares) {
   }).join('\n');
   return `<div class="compare-page">
     <h2>Same product, two stores — who is actually cheaper?</h2>
-    <p class="lede">Three hero products priced at two stores each, every price read on Fri 27 Nov 2026. A deal can look hot at one store and still lose to the same product elsewhere.</p>
+    <p class="lede">Four hero products priced at two stores each, every price read on Fri 27 – Sat 28 Nov 2026. A deal can look hot at one store and still lose to the same product elsewhere.</p>
     ${blocks}
   </div>`;
 }
