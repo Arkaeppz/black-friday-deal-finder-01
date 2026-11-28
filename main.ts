@@ -3,9 +3,10 @@
 // directory's app/ folder: plain static files a browser opens at
 // app/index.html (ES modules, CSS, no build step). Its content is 30 real
 // Black Friday deals this session read live on Fri 27 Nov 2026, each with
-// its store, sale price, usual price, an honest verdict with evidence, the
-// time it was checked and the source it was read from — plus a compare view
-// that prices the same product at two stores. Nothing it runs, styles or
+// its store, sale price, usual price, an honest verdict with evidence, a
+// deal score computed from the verdict and the discount, the time it was
+// checked and the source it was read from — plus a compare view that
+// prices the same product at two stores. Nothing it runs, styles or
 // shows loads over the network; each deal links out to its store.
 //
 // This program hands the site in: it copies app/ and screenshots/ from
@@ -19,9 +20,11 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 //
-// Verified in this session before the commit: the board's 13-check playtest
-// passes (every control, every card's discount maths), and two runs of this
-// program produce byte-identical output.
+// Verified in this session before the commit: the board's playtest passes
+// (every control — search, category, store, verdict and discount filters,
+// the active-filter chips, all four sorts — and every card's discount
+// maths and deal score), and two runs of this program produce
+// byte-identical output.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

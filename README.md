@@ -19,12 +19,18 @@ prices:
   store, sale price, usual price, discount, check time, source, and the
   store link.
 - **Honest verdicts** — every deal is graded TRUE LOW (7), STRONG (16),
-  ROUTINE (6) or INFLATED (1), with an evidence line that says why. Three
+  ROUTINE (6) or INFLATED (1), with an evidence line that says why. Seven
   deals are deliberately labelled routine or inflated: a board that calls
   everything a hot deal is an ad, not a finder.
-- **Search and filters that work** — search text, category, store and a
-  minimum-discount filter, plus sorting by best verdict, biggest discount,
-  lowest price or biggest dollar saving, with a live result count.
+- **A deal score on every card** — each deal is scored out of 100 by a
+  formula computed on the page (the verdict tier sets the base, the
+  discount depth adds the rest), and the board opens sorted by it, so the
+  best buys come first.
+- **Search and filters that work** — search text, category, store, verdict
+  and minimum-discount filters, plus sorting by deal score, biggest
+  discount, lowest price or biggest dollar saving. Every active filter
+  shows as a chip above a large result count, and a chip can be cleared
+  with one click.
 - **Compare stores** — the same product at two stores for three hero
   products (AirPods Pro 3, MacBook Air M5, Switch 2 bundle), with the
   cheaper store flagged.
