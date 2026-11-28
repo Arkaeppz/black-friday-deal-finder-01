@@ -3,7 +3,7 @@
 // to its store. window.__shotReady is false while a page renders and true
 // once it is on screen, so a screenshot script knows when to capture.
 //
-//   #/            the board: search + filters + sort, 30 checked deals
+//   #/            the board: search + filters + sort, 45 checked deals
 //   #/compare     same product at two stores, side by side
 //   #/deal/<id>   one deal, with its verdict evidence and check record
 import { deals, compares, CHECKED_DAY } from './data.js';
@@ -117,7 +117,7 @@ function render() {
     document.title = `${found ? found.title : 'Not found'} | Black Friday Verdict`;
     app.innerHTML = found ? dealDetail(found) : missing();
   } else {
-    document.title = 'Black Friday Verdict — 30 real deals, checked live and scored';
+    document.title = 'Black Friday Verdict — 45 real deals, checked live and scored';
     app.innerHTML = board();
     const grid = app.querySelector('#grid');
     const status = app.querySelector('#status');
