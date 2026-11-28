@@ -9,17 +9,17 @@ An entry for make.fun's **Build the best real Black Friday deal finder** bounty
 
 ![Black Friday Verdict board](screenshots/1-board.jpg)
 
-**Black Friday Verdict** is a deal finder built around 30 real Black Friday
-deals, every one read live on Fri 27 Nov 2026 from a named deals source that
-states the store and both prices — no invented listings, no pre-opening
-prices:
+**Black Friday Verdict** is a deal finder built around 45 real Black Friday
+deals, every one read live on Fri 27 – Sat 28 Nov 2026 from a named deals
+source that states the store and both prices — no invented listings, no
+pre-opening prices:
 
-- **The board** — 30 deals across 12 categories and 7 stores (Amazon, Best
+- **The board** — 45 deals across 14 categories and 7 stores (Amazon, Best
   Buy, Walmart, Target, B&H, Newegg, Sephora), each card showing product,
   store, sale price, usual price, discount, check time, source, and the
   store link.
-- **Honest verdicts** — every deal is graded TRUE LOW (7), STRONG (16),
-  ROUTINE (6) or INFLATED (1), with an evidence line that says why. Seven
+- **Honest verdicts** — every deal is graded TRUE LOW (10), STRONG (27),
+  ROUTINE (7) or INFLATED (1), with an evidence line that says why. Eight
   deals are deliberately labelled routine or inflated: a board that calls
   everything a hot deal is an ad, not a finder.
 - **A deal score on every card** — each deal is scored out of 100 by a
@@ -31,9 +31,9 @@ prices:
   discount, lowest price or biggest dollar saving. Every active filter
   shows as a chip above a large result count, and a chip can be cleared
   with one click.
-- **Compare stores** — the same product at two stores for three hero
-  products (AirPods Pro 3, MacBook Air M5, Switch 2 bundle), with the
-  cheaper store flagged.
+- **Compare stores** — the same product at two stores for four hero
+  products (AirPods Pro 3, MacBook Air M5, Switch 2 bundle, iPad 11th
+  generation), with the cheaper store flagged.
 - **Deal pages** — each deal opens a detail page with the verdict reasoning,
   the check record and the discount maths, so a shopper can verify it.
 - **Phone layout** — the board collapses to a single column with the

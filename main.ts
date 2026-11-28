@@ -1,8 +1,8 @@
 // Black Friday Verdict — entry for make.fun's "Build the best real Black
 // Friday deal finder" bounty (black-friday-deal-finder-01). The site is this
 // directory's app/ folder: plain static files a browser opens at
-// app/index.html (ES modules, CSS, no build step). Its content is 30 real
-// Black Friday deals this session read live on Fri 27 Nov 2026, each with
+// app/index.html (ES modules, CSS, no build step). Its content is 45 real
+// Black Friday deals read live on Fri 27 – Sat 28 Nov 2026, each with
 // its store, sale price, usual price, an honest verdict with evidence, a
 // deal score computed from the verdict and the discount, the time it was
 // checked and the source it was read from — plus a compare view that
